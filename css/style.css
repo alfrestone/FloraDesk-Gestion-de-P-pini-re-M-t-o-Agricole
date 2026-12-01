@@ -1654,14 +1654,8 @@
   .relative {
     position: relative;
   }
-  .top-3 {
-    top: calc(var(--spacing) * 3);
-  }
   .top-6 {
     top: calc(var(--spacing) * 6);
-  }
-  .right-3 {
-    right: calc(var(--spacing) * 3);
   }
   .right-6 {
     right: calc(var(--spacing) * 6);
@@ -2168,9 +2162,6 @@
   .items-center {
     align-items: center;
   }
-  .items-start {
-    align-items: flex-start;
-  }
   .justify-between {
     justify-content: space-between;
   }
@@ -2193,11 +2184,6 @@
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
-  }
-  :where(.space-y-3 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
   }
   :where(.space-y-4 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -2239,14 +2225,6 @@
     --tw-border-style: none;
     border-style: none;
   }
-  @layer daisyui.l1.l2 {
-    .badge-outline {
-      color: var(--badge-color);
-      --badge-bg: #0000;
-      background-image: none;
-      border-color: currentColor;
-    }
-  }
   .border-emerald-200 {
     border-color: var(--color-emerald-200);
   }
@@ -2258,9 +2236,6 @@
   }
   .border-slate-300 {
     border-color: var(--color-slate-300);
-  }
-  .bg-amber-100 {
-    background-color: var(--color-amber-100);
   }
   .bg-amber-400 {
     background-color: var(--color-amber-400);
@@ -2363,9 +2338,6 @@
   .py-12 {
     padding-block: calc(var(--spacing) * 12);
   }
-  .pt-3 {
-    padding-top: calc(var(--spacing) * 3);
-  }
   .text-center {
     text-align: center;
   }
@@ -2419,9 +2391,6 @@
   }
   .text-amber-600 {
     color: var(--color-amber-600);
-  }
-  .text-amber-800 {
-    color: var(--color-amber-800);
   }
   .text-blue-600 {
     color: var(--color-blue-600);
