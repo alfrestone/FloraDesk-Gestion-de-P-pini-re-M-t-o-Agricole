@@ -1,0 +1,18 @@
+import { get_plants } from "./api.js";
+
+export let data = await get_plants();
+
+export function kpi_data() {
+    
+let total_reference = data.plants.length;
+let total_quentity = data.plants.reduce((acc, num) => acc + num.quantity, 0);
+let total_value = data.plants.reduce((acc, num) => acc + (num.quantity * num.price), 0);
+let critical_stock = data.plants.filter(element => element.quantity <= 5);
+    const holder_value = {
+        total_ref : total_reference,
+        total_quen : total_quentity ,
+        total_val : total_value,
+        total_criti : critical_stock 
+    }
+    return holder_value
+}
