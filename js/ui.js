@@ -42,7 +42,7 @@ export function page_state(type_state) {
 export function card_lister(data_pagination) {
     let fragment_container = document.createDocumentFragment();
     let finished_state = document.querySelector("#plants-grid");
-    let page_items = data;
+
     data_pagination.forEach(element => {
 
         let card_container = document.createElement('article');
@@ -123,7 +123,6 @@ function render_page_buttons () {
         })
         items_holder.append(page_button);
     }
-    button_container.innerHTML = "";
     button_container.append(items_holder);
     let bottom_main = document.querySelector("#plants-grid");
     bottom_main.append(button_container);
