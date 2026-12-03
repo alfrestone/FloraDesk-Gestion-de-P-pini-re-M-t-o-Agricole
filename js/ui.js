@@ -1,4 +1,4 @@
-import { kpi_data, data } from "./state.js";
+import { kpi_data, data ,flora_desk_plants_localStorage} from "./state.js";
 
 // Sending data to the top dashboard
 export function update_mini_dashboard() {
@@ -38,7 +38,7 @@ export function page_state(type_state) {
         finished_state.classList.remove("hidden");
     }
 }
-
+// Genrating the cards in the dom(Page)
 export function card_lister(data_pagination) {
     let fragment_container = document.createDocumentFragment();
     let finished_state = document.querySelector("#plants-grid");
@@ -73,10 +73,26 @@ export function card_lister(data_pagination) {
         edit_btn.textContent = "Modifier";
         edit_btn.dataset.id = element.id;
 
+        edit_btn.addEventListener("click", function () {
+            edit_modal_button_filler(element);
+            let add_element_modal = document.getElementById("plant-modal");
+            add_element_modal.showModal();
+        })
+
         delete_btn.className = "btn btn-xs bg-red-50 text-red-600 hover:bg-red-100 border-none"
         delete_btn.type = "button";
         delete_btn.textContent = "Supprimer";
         delete_btn.dataset.id = element.id;
+
+        delete_btn.addEventListener("click", async function () {
+            let conformed_answer = await delete_show_modal("Êtes-vous sûr de vouloir le supprimer ?", "La plante a bien été retirée de l'inventaire.")
+            
+            if (conformed_answer) {
+                delete_element_array(element.id);
+                update_mini_dashboard();
+                page_pagination(current_page);
+            }
+        })
 
         card_container.append(plant_img);
 
@@ -100,16 +116,20 @@ export function card_lister(data_pagination) {
     finished_state.append(fragment_container);
     render_page_buttons();
 }
+
+// Pagination function for listing 6 cards on each page
 const limit = 6;
+let current_page = null;
 
 export function page_pagination(number_page = 1) {
+    current_page = number_page;
     const start = (number_page - 1) * limit;
     const end = number_page * limit;
     const pagination_items = data.plants.slice(start, end);
     card_lister(pagination_items)
 }
 
-function render_page_buttons () {
+function render_page_buttons() {
     let page_number = Math.ceil(data.plants.length / limit);
     let items_holder = document.createElement("div");
     items_holder.className = "col-span-full flex flex-wrap justify-center items-center gap-2 mt-8";
@@ -118,7 +138,7 @@ function render_page_buttons () {
         let page_button = document.createElement("button");
         page_button.className = "btn btn-neutral";
         page_button.textContent = i;
-        page_button.addEventListener("click", function() {
+        page_button.addEventListener("click", function () {
             page_pagination(i);
         })
         items_holder.append(page_button);
@@ -126,4 +146,80 @@ function render_page_buttons () {
     button_container.append(items_holder);
     let bottom_main = document.querySelector("#plants-grid");
     bottom_main.append(button_container);
+}
+
+export function add_plants_array() {
+    let form_values = document.querySelector("#plant-form");
+    let formData = new FormData(form_values);
+    let object_val = {
+        id: crypto.randomUUID(),
+        name: formData.get("name"),
+        category: formData.get("category"),
+        exposition: formData.get("exposition"),
+        quantity: Number(formData.get("quantity")),
+        price: Number(formData.get("price")),
+        image: formData.get("image"),
+    }
+    data.plants.push(object_val);
+    flora_desk_plants_localStorage();
+    let add_element_modal = document.getElementById("plant-modal");
+    add_element_modal.close();
+    update_mini_dashboard()
+    page_pagination()
+}
+
+function edit_modal_button_filler(current_iteration) {
+    let form_values = document.querySelector("#plant-form");
+
+    form_values["name"].value = current_iteration.name;
+    form_values["category"].value = current_iteration.category;
+    form_values["exposition"].value = current_iteration.exposition;
+    form_values["quantity"].value = current_iteration.quantity;
+    form_values["price"].value = current_iteration.price;
+    form_values["image"].value = current_iteration.image;
+    form_values["id-plant"].value = current_iteration.id;
+
+    document.querySelector("#modal-form-title").textContent = "Modifier la plante";
+    document.querySelector("#plant-modal").showModal();
+}
+
+function delete_element_array(plant_id) {
+    data.plants = data.plants.filter(item => item.id != plant_id);
+    flora_desk_plants_localStorage();
+    console.log(data.plants)
+    console.log(data.plants[plant_id]);
+}
+
+export function show_toast(message, status = 'success') {
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: status,
+        title: message,
+        showConfirmButton: false,
+        timer: 3000
+    });
+}
+
+export async function delete_show_modal(confirmation_message, done_operation_message) {
+    let result = await Swal.fire({
+        title: "Êtes-vous sûr ?",
+        text: confirmation_message,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Oui, supprimer !",
+        cancelButtonText: "Annuler"
+    });
+
+    if (result.isConfirmed) {
+        Swal.fire({
+            title: "Supprimée !",
+            text: done_operation_message,
+            icon: "success"
+        });
+    }
+
+    return result.isConfirmed;
 }
