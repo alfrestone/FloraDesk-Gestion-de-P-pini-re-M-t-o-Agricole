@@ -78,3 +78,33 @@ export function form_validator() {
     }
     return true;
 }
+
+export function clear_validation_errors() {
+    let error_ids = [
+        "#error-name",
+        "#error-category",
+        "#error-exposure",
+        "#error-quantity",
+        "#error-price",
+        "#error-image"
+    ];
+
+    let input_ids = [
+        "#plant-name",
+        "#plant-category",
+        "#plant-exposure",
+        "#plant-quantity",
+        "#plant-price",
+        "#plant-image"
+    ];
+
+    error_ids.forEach(function (id) {
+        let error = document.querySelector(id);
+        error.textContent = "";
+        error.classList.add("hidden");
+    });
+
+    input_ids.forEach(function (id) {
+        document.querySelector(id).classList.remove("border-red-500");
+    });
+}
