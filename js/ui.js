@@ -1,4 +1,5 @@
 import { kpi_data, data ,flora_desk_plants_localStorage} from "./state.js";
+import { clear_validation_errors } from "./validators.js";
 
 // Sending data to the top dashboard
 export function update_mini_dashboard() {
@@ -75,8 +76,8 @@ export function card_lister(data_pagination) {
 
         edit_btn.addEventListener("click", function () {
             edit_modal_button_filler(element);
-            let add_element_modal = document.getElementById("plant-modal");
-            add_element_modal.showModal();
+            // let add_element_modal = document.getElementById("plant-modal");
+            // add_element_modal.showModal();
         })
 
         delete_btn.className = "btn btn-xs bg-red-50 text-red-600 hover:bg-red-100 border-none"
@@ -160,10 +161,14 @@ export function add_plants_array() {
         price: Number(formData.get("price")),
         image: formData.get("image"),
     }
+
     data.plants.push(object_val);
     flora_desk_plants_localStorage();
+    
     let add_element_modal = document.getElementById("plant-modal");
     add_element_modal.close();
+    
+    clear_validation_errors()
     update_mini_dashboard()
     page_pagination()
 }
@@ -178,6 +183,12 @@ function edit_modal_button_filler(current_iteration) {
     form_values["price"].value = current_iteration.price;
     form_values["image"].value = current_iteration.image;
     form_values["id-plant"].value = current_iteration.id;
+
+    form_values["name"].readOnly = true;
+    form_values["exposition"].readOnly = true;
+    form_values["image"].readOnly = true;
+
+    clear_validation_errors();
 
     document.querySelector("#modal-form-title").textContent = "Modifier la plante";
     document.querySelector("#plant-modal").showModal();
