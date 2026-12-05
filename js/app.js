@@ -1,4 +1,4 @@
-import { update_mini_dashboard, page_state, add_plants_array, page_pagination, show_toast } from "./ui.js";
+import { update_mini_dashboard, page_state, add_plants_array, page_pagination, show_toast} from "./ui.js";
 import { form_validator , clear_validation_errors} from "./validators.js";
 import { data, flora_desk_plants_localStorage } from "./state.js";
 
@@ -25,8 +25,10 @@ document.getElementById("open-add-modal-btn").addEventListener("click", function
     form_values["name"].readOnly = false;
     form_values["exposition"].readOnly = false;
     form_values["image"].readOnly = false;
+
     form_modal.reset();
     clear_validation_errors();
+
     form_values["id-plant"].value = ""
     add_element_modal.showModal();
 })
@@ -73,4 +75,15 @@ document.querySelector("#plant-form").addEventListener('submit', function (event
     update_mini_dashboard();
     page_pagination();
     show_toast("l'article a été modifié avec succès")
+})
+
+document.querySelector("#filter-category").addEventListener("change", function () {
+    page_pagination();
+});
+
+document.querySelector("#search-input").addEventListener("input" , function() {
+    page_pagination();
+})
+document.querySelector("#sort-select").addEventListener("change" , function() {
+    page_pagination();
 })

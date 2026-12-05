@@ -1,4 +1,4 @@
-import { kpi_data, data ,flora_desk_plants_localStorage} from "./state.js";
+import { kpi_data, data, flora_desk_plants_localStorage } from "./state.js";
 import { clear_validation_errors } from "./validators.js";
 
 // Sending data to the top dashboard
@@ -76,8 +76,6 @@ export function card_lister(data_pagination) {
 
         edit_btn.addEventListener("click", function () {
             edit_modal_button_filler(element);
-            // let add_element_modal = document.getElementById("plant-modal");
-            // add_element_modal.showModal();
         })
 
         delete_btn.className = "btn btn-xs bg-red-50 text-red-600 hover:bg-red-100 border-none"
@@ -87,7 +85,7 @@ export function card_lister(data_pagination) {
 
         delete_btn.addEventListener("click", async function () {
             let conformed_answer = await delete_show_modal("Êtes-vous sûr de vouloir le supprimer ?", "La plante a bien été retirée de l'inventaire.")
-            
+
             if (conformed_answer) {
                 delete_element_array(element.id);
                 update_mini_dashboard();
@@ -113,7 +111,7 @@ export function card_lister(data_pagination) {
 
         fragment_container.append(card_container);
     });
-    finished_state.innerHTML = "";
+    finished_state.textContent = "";
     finished_state.append(fragment_container);
     render_page_buttons();
 }
@@ -121,29 +119,64 @@ export function card_lister(data_pagination) {
 // Pagination function for listing 6 cards on each page
 const limit = 6;
 let current_page = null;
+let plants_to_show = data.plants;
 
 export function page_pagination(number_page = 1) {
+
+    let category_element_value = document.querySelector("#filter-category").value;
+
+    if (category_element_value == "") {
+        plants_to_show = data.plants;
+    }
+    else {
+        plants_to_show = data.plants.filter(element => element.category == category_element_value);
+    }
+
+
+    if (plants_to_show.length === 0) {
+        document.querySelector("#plants-grid").textContent = "";
+        page_state("empty");
+        return;
+    }
+
+    plants_to_show = search_plant_name(plants_to_show);
+    plants_to_show = sort_plants(plants_to_show);
+
+    if (plants_to_show.length === 0) {
+        document.querySelector("#plants-grid").textContent = "";
+        page_state("empty");
+        return;
+    }
+
     current_page = number_page;
     const start = (number_page - 1) * limit;
     const end = number_page * limit;
-    const pagination_items = data.plants.slice(start, end);
+    const pagination_items = plants_to_show.slice(start, end);
+    page_state("finished");
     card_lister(pagination_items)
 }
 
 function render_page_buttons() {
-    let page_number = Math.ceil(data.plants.length / limit);
+    let page_number = Math.ceil(plants_to_show.length / limit);
+
     let items_holder = document.createElement("div");
     items_holder.className = "col-span-full flex flex-wrap justify-center items-center gap-2 mt-8";
+
     let button_container = document.createDocumentFragment();
+
     for (let i = 1; i <= page_number; i++) {
         let page_button = document.createElement("button");
+
         page_button.className = "btn btn-neutral";
         page_button.textContent = i;
+
         page_button.addEventListener("click", function () {
             page_pagination(i);
         })
+
         items_holder.append(page_button);
     }
+
     button_container.append(items_holder);
     let bottom_main = document.querySelector("#plants-grid");
     bottom_main.append(button_container);
@@ -164,10 +197,10 @@ export function add_plants_array() {
 
     data.plants.push(object_val);
     flora_desk_plants_localStorage();
-    
+
     let add_element_modal = document.getElementById("plant-modal");
     add_element_modal.close();
-    
+
     clear_validation_errors()
     update_mini_dashboard()
     page_pagination()
@@ -233,4 +266,54 @@ export async function delete_show_modal(confirmation_message, done_operation_mes
     }
 
     return result.isConfirmed;
+}
+
+function search_plant_name(plants) {
+    let search_input_element = document.querySelector("#search-input");
+    let search_input_value = search_input_element.value.toLowerCase().trim();
+
+    if (search_input_value == "") {
+        return plants;
+    }
+
+    return plants.filter(function (plant) {
+        let name_plant = "";
+        if (plant.name) {
+            name_plant = plant.name.toLowerCase();
+        }
+
+        let scientific_name = ""
+        if (plant.scientificName) {
+            scientific_name = plant.scientificName.toLowerCase();
+        }
+        return name_plant.includes(search_input_value) || scientific_name.includes(search_input_value);
+    });
+}
+
+function sort_plants(plants) {
+
+    let sort_element_value = document.querySelector("#sort-select").value;
+    let sorted_plants = [...plants]
+
+    if (sort_element_value == "name-asc") {
+        sorted_plants.sort((a,b) => a.name.localeCompare(b.name))
+    }
+
+    else if (sort_element_value == "name-desc") {
+        sorted_plants.sort((a,b) => b.name.localeCompare(a.name))
+    }
+    else if (sort_element_value == "price-asc") {
+        sorted_plants.sort((a,b) => a.price - b.price);
+    }
+    else if (sort_element_value == "price-desc") {
+        sorted_plants.sort((a,b) => b.price - a.price);
+    }
+    else if (sort_element_value == "quantity-asc") {
+        sorted_plants.sort((a,b) => a.quantity - b.quantity);
+    }
+    else if (sort_element_value == "quantity-desc") {
+        sorted_plants.sort((a,b) => b.quantity - a.quantity);
+    }
+
+    return sorted_plants;
 }
