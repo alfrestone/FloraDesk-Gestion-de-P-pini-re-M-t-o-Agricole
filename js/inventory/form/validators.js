@@ -1,3 +1,4 @@
+// Validate the from when submitting 
 export function form_validator() {
     let form_values = document.querySelector("#plant-form");
 
@@ -38,6 +39,7 @@ export function form_validator() {
     input_price.classList.remove("border-red-500");
     input_image.classList.remove("border-red-500");
 
+    // Getting all the data from the Form using FormData and test it against regex
     let formData = new FormData(form_values);
 
     if (!name_regex.test(formData.get("name"))) {
@@ -79,7 +81,9 @@ export function form_validator() {
     return true;
 }
 
+// Clear any warning that stayed behind in the "add" Form or the "edit" Form
 export function clear_validation_errors() {
+    // Getting all the hidden warning paragraphs elements
     let error_ids = [
         "#error-name",
         "#error-category",
@@ -88,7 +92,7 @@ export function clear_validation_errors() {
         "#error-price",
         "#error-image"
     ];
-
+    // Getting all the outline warning on the input elements
     let input_ids = [
         "#plant-name",
         "#plant-category",
@@ -97,7 +101,7 @@ export function clear_validation_errors() {
         "#plant-price",
         "#plant-image"
     ];
-
+    
     error_ids.forEach(function (id) {
         let error = document.querySelector(id);
         error.textContent = "";
