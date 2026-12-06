@@ -1,5 +1,6 @@
 import { get_plants } from "./api.js";
 
+// Checking if the data is already in the localStorage or fetching a new from the locally stored data
 export let data = null;
 let saved_localStorage_data = localStorage.getItem("floradesk_plants");
 
@@ -9,6 +10,7 @@ if(saved_localStorage_data !== null) {
     data = await get_plants();
 }
 
+// DashBoard Data being calculated to be sent to the function dom
 export function kpi_data() {
     
 let total_reference = data.plants.length;
