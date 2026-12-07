@@ -2,8 +2,6 @@
 
 Une petite application web pour gérer une pépinière : stock, catégories, et météo locale avec un conseil d'entretien.
 
-Projet réalisé dans le cadre de mon projet de fin de formation.
-
 ## Captures d'écran
 
 ### Desktop
