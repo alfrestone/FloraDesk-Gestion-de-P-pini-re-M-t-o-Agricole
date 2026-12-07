@@ -7,7 +7,7 @@ Projet réalisé dans le cadre de mon projet de fin de formation.
 ## Captures d'écran
 
 ### Desktop
-(./screenshots/desktop.png)
+<img src="./screenshots/desktop.png" alt="Vue Desktop">
 
 ### Mobile (375px)
 <img src="./screenshots/mobile.png" alt="Vue mobile" width="300">
